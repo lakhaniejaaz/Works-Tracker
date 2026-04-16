@@ -1,0 +1,9 @@
+<h1>My Library</h1>
+
+<% @works.each do |work| %>
+  <div>
+    <h3><%= work.title %></h3>
+    <p><%= work.review %></p>
+    <small><%= work.work_type %></small>
+  </div>
+<% end %>

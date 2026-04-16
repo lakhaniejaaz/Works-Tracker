@@ -1,0 +1,16 @@
+<h1 class="page-title"><%= @work.title %></h1>
+
+<div class="show-container">
+  <div class="show-type">
+    <%= @work.work_type.capitalize %>
+  </div>
+
+  <div class="show-review">
+    <%= simple_format(@work.review) %>
+  </div>
+
+  <div class="form-actions">
+    <%= link_to "Edit", edit_work_path(@work), class: "primary-button" %>
+    <%= link_to "Back", works_path, class: "secondary-button" %>
+  </div>
+</div>

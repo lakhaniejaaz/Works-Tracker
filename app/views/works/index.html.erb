@@ -1,0 +1,44 @@
+<h1 class="page-title">My Work</h1>
+
+<div class="search-container">
+  <%= form_with url: works_path, method: :get, local: true do |form| %>
+    <div class="search-fields">
+      <%= form.text_field :title,
+          value: params[:title],
+          placeholder: "Search by title...",
+          class: "form-input" %>
+
+      <%= form.select :work_type,
+      options_for_select(
+        Work.work_types.keys.map { |type| [type.titleize, type] },
+        params[:work_type]
+      ),
+      { include_blank: "All Types" },
+      class: "form-input" %>
+
+    </div>
+
+    <div class="search-actions">
+      <%= form.submit "Search", class: "primary-button" %>
+        <div class="secondary-actions">
+          <%= link_to "Add New Work", new_work_path, class: "secondary-button" %>
+          <%= link_to "Clear Filters", works_path, class: "reset-button" %>
+        </div>
+      </div>
+  <% end %>
+</div>
+
+<div class="works-grid">
+  <% @works.each do |work| %>
+    <div class="work-card">
+      <h3 class="work-title"><%= work.title %></h3>
+      <p class="work-review"><%= work.review %></p>
+      <span class="work-type"><%= work.work_type.capitalize %></span>
+
+      <div class="card-actions">
+        <%= link_to "View", work_path(work), class: "card-button view-button" %>
+        <%= link_to "Edit", edit_work_path(work), class: "card-button edit-button" %>
+      </div>
+    </div>
+  <% end %>
+</div>
