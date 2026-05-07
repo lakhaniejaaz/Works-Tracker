@@ -78,7 +78,6 @@ http://localhost:3000
 ---
 
 ## 🔍 Usage
-
 * Click "Add New Work" to create a new entry
 * Use the search bar to find works by title
 * Filter by type (Book/Game)
@@ -99,7 +98,7 @@ http://localhost:3000
 
 ## 🎯 Purpose of This Project
 
-This project was built to reinforce:
+This project was built to reinforce the following:
 
 * Rails MVC architecture
 * CRUD operations
@@ -108,7 +107,7 @@ This project was built to reinforce:
 
 ---
 
-## 📸 Screenshots
+## 📸 Screenshots 
 
 ---
 
